@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white">
+    <!-- Results Page -->
+    <div class="min-h-screen px-6 py-20">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-12 h-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h1 class="text-5xl font-bold mb-4">Quiz Complete!</h1>
+                <p class="text-xl text-gray-400" id="resultsSubtitle"></p>
+            </div>
+
+            <!-- Score Card -->
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 mb-8">
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="text-sm text-gray-400 mb-2">Final Score</div>
+                        <div class="text-4xl font-bold text-red-500" id="finalScore"></div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-400 mb-2">Accuracy</div>
+                        <div class="text-4xl font-bold text-yellow-500" id="accuracy"></div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-400 mb-2">Best Streak</div>
+                        <div class="text-4xl font-bold text-green-500" id="bestStreak"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Review -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-6">Review Your Answers</h2>
+                <div id="reviewContainer" class="space-y-4"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="retakeQuiz()" class="flex-1 bg-red-500 hover:bg-red-600 px-8 py-4 rounded-lg font-semibold text-lg transition">
+                    Retake Quiz
+                </button>
+                <a href="index.html" class="flex-1 bg-gray-800 hover:bg-gray-700 px-8 py-4 rounded-lg font-semibold text-lg transition border border-gray-700 flex items-center justify-center">
+                    Back to Categories
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize results on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const results = getFromStorage('quizResults');
+            if (!results) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            displayResults();
+        });
+    </script>
+</body>
+</html>
